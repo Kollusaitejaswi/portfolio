@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sai Tejaswi Kollu portfolio</title>
+<meta name="description" content="Portfolio of Sai Tejaswi Kollu, a software engineer intern and computer science student, designed as a fashion magazine editorial. It covers projects, work experience, skills, education and contact links.">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* fashion editorial: typographic cover, numbered features, hairlines, ivory and navy */
+:root{color-scheme:light;--paper:#f7f4ed;--ink:#14171f;--navy:#0d1b33;--oxblood:#6e1423;--line:#c9bfa9;--display:"Bodoni Moda",Didot,"Times New Roman",serif;--body:Jost,Futura,"Century Gothic",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:300 17px/1.7 var(--body)}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--oxblood);outline-offset:4px}
+.wrap{max-width:1080px;margin:auto;padding:0 24px}
+ul{list-style:none}li{padding:8px 0;border-bottom:1px solid var(--line);max-width:70ch}
+.strip{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:14px 0;border-bottom:1px solid var(--ink);font:500 11px var(--body);letter-spacing:.24em;text-transform:uppercase}
+.cover{text-align:center}
+.name{font:400 clamp(3.6rem,19vw,14rem)/.95 var(--display);text-transform:uppercase;letter-spacing:-.01em;margin-top:18px}
+.name small{display:block;font:italic 400 clamp(1.4rem,4vw,2.6rem)/1.4 var(--display);text-transform:none}
+.role{font:500 12px var(--body);letter-spacing:.3em;text-transform:uppercase;color:var(--oxblood);margin:14px 0 26px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--ink);text-align:left}
+.features p{padding:22px;font:400 1.35rem/1.35 var(--display)}
+.features p+p{border-left:1px solid var(--line)}
+.features b{display:block;font:500 11px var(--body);letter-spacing:.24em;text-transform:uppercase;color:var(--oxblood);margin-bottom:8px}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:26px 0}
+.btn{display:inline-block;border:1px solid currentColor;padding:11px 24px;background:none;color:inherit;text-decoration:none;font:500 11px var(--body);letter-spacing:.22em;text-transform:uppercase;cursor:pointer}
+.btn:hover{background:var(--navy);color:var(--paper);border-color:var(--navy)}
+nav{position:sticky;top:0;z-index:5;background:var(--navy);color:var(--paper);display:flex;flex-wrap:wrap;justify-content:center;gap:4px 34px;padding:12px 16px;font:500 11px var(--body);letter-spacing:.24em;text-transform:uppercase}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:6px}
+section{padding:96px 0 0;scroll-margin-top:30px}
+h2{font:400 clamp(2.6rem,7vw,5rem)/1 var(--display);border-bottom:1px solid var(--ink);padding-bottom:18px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+h2 span{font:500 11px var(--body);letter-spacing:.24em;text-transform:uppercase;color:var(--oxblood)}
+h3{font:400 clamp(1.7rem,3.6vw,2.4rem)/1.15 var(--display);text-wrap:balance}
+.entry,.job,.spread{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;margin-top:40px;align-items:start}
+.when{font:italic 400 1.3rem var(--display)}
+.entry p,.job p{font:500 11px var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--oxblood);margin:10px 0 12px}
+.polaroid{text-align:center}
+.shot{aspect-ratio:3/4;display:grid;place-content:center;color:var(--paper);background:var(--navy);outline:1px solid var(--line);outline-offset:-14px}
+.spread:nth-of-type(2) .shot{background:var(--oxblood)}
+.shot svg{width:110px;height:110px;fill:none;stroke:currentColor;stroke-width:1.4}
+.polaroid p{font:italic 400 1.1rem var(--display);margin-top:10px}
+.tags{font:500 11px/2 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--oxblood);margin:10px 0}
+.spread .btn{margin-top:20px}
+.rack{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));column-gap:40px;margin-top:20px}
+.label{padding:26px 0;border-bottom:1px solid var(--line)}
+.label h3{font:italic 400 1.5rem var(--display);margin-bottom:6px}
+footer{background:var(--navy);color:var(--paper);margin-top:110px;padding:80px 0;text-align:center}
+footer h2{justify-content:center;border:0}
+.mail{font:italic 400 clamp(1.1rem,4vw,2rem) var(--display);overflow-wrap:anywhere}
+footer .btn:hover{background:var(--paper);color:var(--navy);border-color:var(--paper)}
+@media(max-width:700px){.entry,.job,.spread,.features{grid-template-columns:minmax(0,1fr)}.entry,.job,.spread{gap:14px}.features p+p{border-left:0;border-top:1px solid var(--line)}.polaroid{width:220px;justify-self:center}section{padding-top:64px}}
+.name .l{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) backwards;transition:transform .25s,color .25s}
+.name .l:hover{transform:translateY(-.06em) skewX(-6deg);color:var(--oxblood)}
+@keyframes rise{from{transform:translateY(.5em) rotate(6deg);opacity:0}}
+.ticker{overflow:hidden;background:var(--oxblood);color:var(--paper);white-space:nowrap;padding:10px 0;font:italic 400 1.4rem var(--display)}
+.ticker div{display:inline-block;animation:run 30s linear infinite}.ticker:hover div{animation-play-state:paused}
+@keyframes run{to{transform:translateX(-50%)}}
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;background:#d9c08a;transform-origin:0 50%;transform:scaleX(0);z-index:9}
+nav a.on{text-decoration:underline;text-underline-offset:6px;color:#d9c08a}
+@supports (animation-timeline:view()){h2,.job,.spread,.label{animation:lift linear both;animation-timeline:view();animation-range:entry 0% entry 70%}}
+@keyframes lift{from{translate:0 44px}to{translate:0 0}}
+.shot{transition:transform .35s}.spread:hover .shot{transform:rotate(-2deg) scale(1.03)}
+.picks{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn[aria-pressed="true"]{background:var(--navy);color:var(--paper);border-color:var(--navy)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{border:1px solid var(--line);padding:4px 12px;font-size:14px;transition:.35s}
+.chips span.worn{background:var(--oxblood);border-color:var(--oxblood);color:var(--paper);transform:translateY(-4px)}
+.features{display:grid;grid-template-columns:1fr minmax(0,420px) 1fr;gap:28px;align-items:center;border:0;text-align:left}
+.side{display:grid;gap:44px}.side p{padding:18px 0;border-top:1px solid var(--ink);font:400 1.35rem/1.35 var(--display)}
+.features .side p+p{border-left:0}
+.portrait{position:relative;overflow:hidden;border:1px solid var(--ink);padding:10px}
+.portrait img{display:block;width:100%;height:auto;animation:settle 1.6s ease-out backwards;transition:transform .8s}
+.portrait:hover img{transform:scale(1.04)}
+@keyframes settle{from{transform:scale(1.14)}}
+@media(max-width:800px){.features{grid-template-columns:minmax(0,1fr)}.portrait{order:-1;max-width:420px;width:100%;justify-self:center}.side{gap:0}}
+.features{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.side{display:contents}.side p{align-self:start;height:100%}
+.portrait{order:-1;grid-column:1/-1;width:100%;max-width:960px;justify-self:center}
+@media(max-width:800px){.features{grid-template-columns:repeat(2,minmax(0,1fr))}.portrait{max-width:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="cover"><div class="wrap">
+  <div class="strip"><span style="margin:auto">Class of 2027</span></div>
+  <h1 class="name"><span class="l" style="animation-delay:0.00s" aria-hidden="true">T</span><span class="l" style="animation-delay:0.07s" aria-hidden="true">e</span><span class="l" style="animation-delay:0.14s" aria-hidden="true">j</span><span class="l" style="animation-delay:0.21s" aria-hidden="true">a</span><span class="l" style="animation-delay:0.28s" aria-hidden="true">s</span><span class="l" style="animation-delay:0.35s" aria-hidden="true">w</span><span class="l" style="animation-delay:0.42s" aria-hidden="true">i</span><small>Sai Tejaswi Kollu</small></h1>
+  <p class="role">Software engineer · Backend &amp; AI</p>
+  <div class="features">
+  </div>
+  <div class="links">
+    <a class="btn" href="#contact">Contact</a>
+    <a class="btn" href="https://www.linkedin.com/in/kollusaitejaswi/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/Kollusaitejaswi" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div></header>
+<div class="ticker" aria-hidden="true"><div>FastAPI ✦ React ✦ RAG ✦ YOLO ✦ PostgreSQL ✦ AI agent security ✦ Explainable AI ✦ FastAPI ✦ React ✦ RAG ✦ YOLO ✦ PostgreSQL ✦ AI agent security ✦ Explainable AI ✦ FastAPI ✦ React ✦ RAG ✦ YOLO ✦ PostgreSQL ✦ AI agent security ✦ Explainable AI ✦ </div><div>FastAPI ✦ React ✦ RAG ✦ YOLO ✦ PostgreSQL ✦ AI agent security ✦ Explainable AI ✦ FastAPI ✦ React ✦ RAG ✦ YOLO ✦ PostgreSQL ✦ AI agent security ✦ Explainable AI ✦ FastAPI ✦ React ✦ RAG ✦ YOLO ✦ PostgreSQL ✦ AI agent security ✦ Explainable AI ✦ </div></div>
+<div id="bar"></div>
+<nav aria-label="Contents"><a href="#education">Education</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#activities">Activities</a></nav>
+
+<main class="wrap">
+
+<section id="education"><h2>Education <span>Feature 01</span></h2>
+  <div class="entry"><div class="when">Aug 2023 – Jun 2027</div><div><h3>CMR Technical Campus</h3><p>B.Tech · CGPA 9.0/10</p>
+  <div>Coursework: data structures, machine learning, operating systems, computer networks, design and analysis of algorithms.</div></div></div>
+</section>
+
+<section id="experience"><h2>Experience <span>Feature 02</span></h2>
+<article class="job"><div class="when">Dec 2026 – now</div><div><h3>Orbyntis</h3><p>Software Engineer Intern</p>
+    <ul><li>Contributing to enterprise AI applications focused on agent security, secure development and autonomous workflows.</li>
+    <li>Working on backend development, API integrations and defenses against prompt injection, unauthorized tool use and sensitive data exposure.</li>
+    <li>Contributing to AI security assessments covering permissions, identity, access control, RAG architectures and runtime risk monitoring.</li>
+    <li>Supporting documentation, testing and validation of secure AI workflows.</li></ul></div></article>
+<article class="job"><div class="when">Jun – Aug 2026</div><div><h3>Aifa Labs</h3><p>Software Engineer Intern</p>
+    <ul><li>Developed backend apps and REST APIs with Python and FastAPI, using SQLAlchemy, PostgreSQL and MySQL.</li>
+    <li>Implemented JWT authentication, optimized database queries and improved backend performance.</li>
+    <li>Collaborated on debugging, testing and deployment with Git.</li>
+    <li>Wrote technical docs and runbooks using GitHub Copilot and Azure AI Services.</li></ul></div></article>
+</section>
+
+<section id="projects"><h2>Projects <span>Feature 03</span></h2>
+<article class="spread">
+    <figure class="polaroid"><div class="shot" style="background:var(--navy)"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 8h42l18 18v66H20zM62 8v18h18M30 36h28M30 46h36M30 76h22"/><rect x="34" y="54" width="34" height="15" stroke="#d9c08a" stroke-dasharray="5 3"/></svg></div><p>spot the fake</p></figure>
+    <div><h3>DocuGuard: document forgery detection</h3>
+      <p class="tags">Python · RT-DETR · YOLO · OCR · Explainable AI · Streamlit</p>
+      <ul><li>Built a hybrid deep learning system that detects and locates tampered regions in certificates, invoices and reports.</li>
+      <li>Added OCR, AI-generated text likelihood analysis and gradient-based saliency heatmaps in a Streamlit app.</li>
+      <li>Reached an F1 score of 0.97 at a 0.697 confidence threshold on the held-out validation set.</li></ul></div>
+  </article>
+<article class="spread">
+    <figure class="polaroid"><div class="shot"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 18h58v38H36L20 70V56H10zM74 36h16v36H80v13L66 72H44V62M22 31h34M22 43h24"/></svg></div><p>ask your PDF</p></figure>
+    <div><h3>RAG document chatbot</h3>
+      <p class="tags">Python · FastAPI · Streamlit · Qdrant · Ollama</p>
+      <ul><li>Answers questions from uploaded PDF and text files, using Sentence Transformers and Qdrant for retrieval.</li>
+      <li>Built the retrieval and QA APIs in FastAPI, ran the Gemma model through Ollama and made the Streamlit interface.</li></ul>
+      </div>
+  </article>
+<article class="spread">
+    <figure class="polaroid"><div class="shot" style="background:var(--ink)"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 22 40l8 38h40l8-38zM50 16v30M22 40l28 6 28-6M30 78l20-32 20 32"/><g fill="#d9c08a" stroke="none"><circle cx="50" cy="16" r="6"/><circle cx="22" cy="40" r="6"/><circle cx="78" cy="40" r="6"/><circle cx="50" cy="46" r="6"/><circle cx="30" cy="78" r="6"/><circle cx="70" cy="78" r="6"/></g></svg></div><p>under the onion</p></figure>
+    <div><h3>Darknet traffic analysis</h3>
+      <p class="tags">Python · Scikit-learn · XGBoost · Random Forest · SVM · KNN</p>
+      <ul><li>Built a model that classifies Tor and Onion Service traffic through network traffic analysis and feature engineering.</li>
+      <li>Trained, tuned and compared four algorithms on accuracy, precision, recall and F1 score.</li></ul></div>
+  </article>
+</section>
+
+<section id="skills"><h2>Skills <span>Feature 04</span></h2>
+<h3 style="margin-top:36px">The styling room</h3><p>Pick a piece of work to see what it was made with.</p><div class="picks"><button type="button" class="btn" data-k="Python|RT-DETR|YOLO|OCR|Explainable AI|Streamlit" aria-pressed="false">DocuGuard</button><button type="button" class="btn" data-k="Python|FastAPI|Streamlit|Qdrant|Ollama|Gemma|Sentence Transformers" aria-pressed="false">RAG chatbot</button><button type="button" class="btn" data-k="Python|Scikit-learn|XGBoost|Random Forest|SVM|KNN" aria-pressed="false">Darknet analysis</button><button type="button" class="btn" data-k="Python|FastAPI|SQLAlchemy|PostgreSQL|MySQL|JWT|Git" aria-pressed="false">Aifa Labs</button></div><div class="chips"><span>Python</span><span>RT-DETR</span><span>YOLO</span><span>OCR</span><span>Explainable AI</span><span>Streamlit</span><span>FastAPI</span><span>Qdrant</span><span>Ollama</span><span>Gemma</span><span>Sentence Transformers</span><span>Scikit-learn</span><span>XGBoost</span><span>Random Forest</span><span>SVM</span><span>KNN</span><span>SQLAlchemy</span><span>PostgreSQL</span><span>MySQL</span><span>JWT</span><span>Git</span></div>
+  <div class="rack"><div class="label"><h3>Languages</h3><p>Python, C, JavaScript, TypeScript, SQL</p></div><div class="label"><h3>Web</h3><p>HTML, CSS, Bootstrap, React, Redux, Node.js</p></div><div class="label"><h3>Backend</h3><p>FastAPI, Django, Flask, REST APIs, JWT auth, API integration</p></div><div class="label"><h3>Data</h3><p>PostgreSQL, MySQL</p></div><div class="label"><h3>Machine learning</h3><p>Scikit-learn, XGBoost, Random Forest, SVM, KNN</p></div><div class="label"><h3>Deep learning &amp; AI</h3><p>RAG, Sentence Transformers, Ollama, Gemma, RT-DETR, YOLO, OCR, Explainable AI, Streamlit</p></div><div class="label"><h3>Foundations</h3><p>Data structures and algorithms, OOP, DBMS, operating systems</p></div></div>
+</section>
+
+<section id="activities"><h2>Activities <span>Feature 05</span></h2>
+  <div class="entry"><div class="when">NCC Certificate</div><div><h3>National Cadet Corps</h3>
+  <ul><li>Earned the NCC Certificate through drills, leadership training and Annual Training Camp.</li>
+  <li>Developed leadership, discipline, teamwork and communication through camps and community service.</li></ul></div></div>
+</section>
+</main>
+
+<footer id="contact"><div class="wrap">
+  <h2>Let's work together</h2>
+  <p class="mail">kollusaitejaswi@gmail.com</p>
+  <div class="links">
+    <button class="btn" id="copy" type="button">Copy email</button>
+    <a class="btn" href="https://www.linkedin.com/in/kollusaitejaswi/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/Kollusaitejaswi" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div></footer>
+<script>
+document.getElementById('copy').addEventListener('click',async e=>{
+  const b=e.currentTarget;
+  try{await navigator.clipboard.writeText('kollusaitejaswi@gmail.com');b.textContent='Copied'}
+  catch{b.textContent='Select the address above'}
+});
+</script>
+<script>
+const $=i=>document.getElementById(i);
+document.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{
+  const k=b.dataset.k.split('|');
+  document.querySelectorAll('[data-k]').forEach(o=>o.setAttribute('aria-pressed',o===b));
+  document.querySelectorAll('.chips span').forEach(c=>c.classList.toggle('worn',k.includes(c.textContent)));
+}));
+document.querySelector('[data-k]').click();
+const links=[...document.querySelectorAll('nav a')];
+function onScroll(){
+  const d=document.documentElement;
+  $('bar').style.transform=`scaleX(${d.scrollTop/(d.scrollHeight-d.clientHeight||1)})`;
+  links.forEach((a,i)=>{const r=document.querySelector(a.hash).getBoundingClientRect();a.classList.toggle('on',r.top<innerHeight/2&&r.bottom>innerHeight/2)});
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+</script>
+</body>
+</html>
